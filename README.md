@@ -1,93 +1,70 @@
-# Rust Explorer
+## Rust Explorer v5.10.0
 
-Fast, private, cross-platform LAN file sharing, **zero-download live video & photo streaming**, and built-in document viewing for **Android, iOS, iPadOS, Windows, macOS, and Linux**.
+A fast, Material You Android file explorer combining local root/non-root file management, USB/OTG external SSD access (via direct mount or SAF), offline Wi-Fi LAN file sharing & streaming, built-in media players, and an integrated terminal—built with a lightweight footprint and zero bloat.
 
-## Features
-
-### 100% Offline Over Wi-Fi & Mobile Hotspot
-- Works completely **without an internet connection**, mobile data, cables, accounts, or cloud servers.
-- Connect two devices on the **same Wi-Fi network**—or turn on a **phone mobile hotspot** (even with mobile data turned off)—and Rust Explorer discovers nearby devices automatically using local `UDP 8081` broadcasts with a fast subnet fallback.
-- **No IP typing required:** Tap **Scan Nearby Devices**, pick the device name, and both sides connect **automatically in both directions** so each device appears directly as a browsable folder on the other.
-
-### Zero-Download Live Video, Photo & Audio Streaming
-- Watch full-length movies, 4K clips, and high-resolution photos straight from another device **without saving them to your storage**—ideal for phones and tablets with limited space.
-- Powered by **`HTTP 206 Partial Content` Range streaming**, so you can jump to any timestamp in large videos immediately instead of waiting for the file to download.
-- Includes a borderless full-screen **Photo Viewer** and **Video Player**, plus a one-tap **Open in VLC / External Player** option on Android so you can stream in VLC, MX Player, Google Photos, or any media player you prefer.
-
-### High-Speed 5 GB+ File Transfers (Both Ways)
-- Transfer single files, documents, APKs, photos, or **5 GB+ movies** directly device-to-device using `256 KB` streaming buffers and unlimited transfer timeouts so large files never stop midway.
-- Live **percentage (`%`) progress notification** on Android keeps you updated in real time.
-- **Background persistence:** A foreground service with `WakeLock` and `WifiLock` keeps transfers and connections alive even when you switch apps or lock the screen.
-- **Instant gallery & Files visibility:** On Android, received and downloaded files save straight to `/storage/emulated/0/Download/` and trigger `MediaScannerConnection` so they appear immediately in **Files by Google** and **Gallery**.
-
-### Built-In System Share Sheet (Android)
-- Registered directly in Android's native **Share Sheet** (`ACTION_SEND` and `ACTION_SEND_MULTIPLE`).
-- Share one or multiple photos, videos, PDFs, or any file from **Gallery**, **Google Photos**, **Files by Google**, or any app directly to **Rust Explorer**—then send straight to your connected device or scan for a nearby one.
-
-### Privacy & Hidden Vault
-- Hide sensitive photos, videos, or folders inside the **Hidden Vault** with one long press.
-- Protected **server-side**: hidden items never show up in remote directory listings and return **`403 Forbidden`** if requested through streaming, download, or browser endpoints.
-
-### Native APK Installer & Document Viewer
-- **APK Installer (Android):** Tap any `.apk` file to launch Android's native package installer directly (with automatic fallback to the unknown-apps permission toggle).
-- **PDF & Office Document Viewer:** Built-in `PdfRenderer` viewer for `.pdf` files plus seamless handoff via Android's native viewer chooser for `.doc`/`.docx`, `.xls`/`.xlsx`, `.ppt`/`.pptx`, `.odt`, `.rtf`, `.csv`, and `.epub`.
-
-### Cross-Platform & Unified Design
-- **Android, Windows & Linux interoperability:** Android (`RootExplorer.apk`), Windows (`RustExplorer.exe`), and Linux (`rust-explorer-linux-x86_64`) speak the exact same LAN protocol (`UDP 8081` + `HTTP 8080`)—share and stream seamlessly in any direction.
-- **6 UI Color Themes:** Light Blue, Dark Blue, AMOLED Pure Black, Midnight Purple, Emerald Forest, and Sunset Amber, applied consistently across screens, bottom-right **Settings Gear** sheets, and long-press menus.
-- **Broad Android OEM Optimization:** Built with `largeHeap` and memory-safe image downsampling for 50MP/200MP cameras across Samsung, Oppo, OnePlus, Realme, Xiaomi, Vivo/iQOO, and Pixel devices (Android 8–15).
-- **Root & Non-Root Ready (Android):** Works seamlessly as a standard file explorer on unrooted phones while offering optional root (`su`) browsing for system/root paths via the compiled Rust backend.
-
-
-## Permissions & Why They Are Needed
-
-Rust Explorer requests only the permissions required for file browsing, background LAN transfers, live media streaming, and native document/APK handling. Every permission stays strictly on your device.
-
-### Android (`RootExplorer.apk`)
-| Permission | Purpose |
-| :--- | :--- |
-| `INTERNET` | Runs the local LAN server (`TCP 8080`) and connects directly to paired devices on your Wi-Fi or hotspot. |
-| `ACCESS_WIFI_STATE` | Identifies your local Wi-Fi or hotspot IP address (and skips mobile data IPs). |
-| `CHANGE_WIFI_MULTICAST_STATE` | Enables reliable automatic device discovery (`UDP 8081`) across different routers and hotspots. |
-| `WAKE_LOCK` | Prevents active 5 GB+ file transfers from pausing when the screen turns off. |
-| `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_DATA_SYNC` | Keeps connections alive in the background when you switch apps or lock the screen. |
-| `POST_NOTIFICATIONS` | Displays the ongoing connection indicator and live `%` transfer progress notification. |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Prevents aggressive OEM battery savers (Samsung, Oppo, OnePlus, Realme, Xiaomi, Vivo) from killing background transfers. |
-| `REQUEST_INSTALL_PACKAGES` | Allows tapping an `.apk` file inside Rust Explorer to launch Android's native app installer. |
-| `READ_MEDIA_IMAGES` / `VIDEO` / `AUDIO` | Lets you browse, stream, and share photos, videos, and audio on Android 13+. |
-| `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE` | Legacy file access compatibility for Android 8–12 only. |
-
-### Windows & Linux (`RustExplorer.exe` / `rust-explorer-linux-x86_64`)
-- **No account, no admin install required** for normal use.
-- **Firewall access (`TCP 8080` & `UDP 8081`):** Needed only on **private** local networks so phones/tablets can discover your PC and transfer/stream files. On Linux with UFW enabled, allow them with `sudo ufw allow 8080/tcp && sudo ufw allow 8081/udp`.
+> **Closed-Source Binary Release:** This release distributes only the signed Android APK (`RustExplorer.apk` inside `RustExplorer-Android-APK.zip`).
 
 ---
 
-## Data Privacy & Security
+### Build & Package Info
+- **App Name:** Rust Explorer
+- **Package ID:** `com.example.rootexplorer`
+- **Version:** `5.10.0` (`versionCode: 55`)
+- **Min / Target SDK:** Android 8.0 (`API 26`) / Android 14 (`API 34`)
+- **Signing:** Permanent release keystore (`APK Signature Scheme v2` & `v3` verified) — installs directly over previous releases without uninstalling
+- **APK Size:** ~1.31 MB (`1,308,909` bytes) | **Zip Size:** ~619 KB (`619,205` bytes)
+- **Architecture:** Universal Java/DEX + optional USB Host (`android.hardware.usb.host`, `required="false"`)
+- **Backup Policy:** `android:allowBackup="false"` | **Heap:** `largeHeap="true"` | **PiP:** Enabled
 
-- **Zero Cloud, Zero Servers, Zero Accounts:** Rust Explorer has no remote backend, no login, no ads, no analytics, and no telemetry. All discovery, browsing, streaming, and file transfers happen **directly between your devices** over your local Wi-Fi or hotspot.
-- **No Data Collection:** Your filenames, photos, videos, documents, device names, and transfer logs are never uploaded to the internet or shared with any third party.
-- **Hidden Vault Protection:** Files and folders added to the **Hidden Vault** are filtered out of directory listings and blocked server-side with **`403 Forbidden`** on streaming, download, and browser endpoints.
-- **Path & File-Access Hardening:**
-  - Canonical path checks block directory traversal (`../`) outside the shared root.
-  - On Android, `SharedFileProvider` blocks access to private app storage (`/data/data/com.example.rootexplorer/` and `/data/user/0/com.example.rootexplorer/`, except `cache/` temp previews) and enforces read-only (`"r"`) mode.
-  - Uploaded filenames are sanitized (stripping control characters, path separators, and leading dots) and validated against the destination folder before writing.
-  - Web browser directory listings HTML-escape all names and URL-encode links to prevent XSS.
-- **Local Network Transport Notice:** For maximum LAN speed and direct compatibility with VLC, browsers, and external media players, local device-to-device traffic uses unencrypted HTTP inside your local Wi-Fi or hotspot. **Only use Rust Explorer on trusted private networks**—never expose port `8080` to the public internet.
-- **Temporary Cache Cleanup:** Files shared through Android's System Share Sheet (`ACTION_SEND` / `ACTION_SEND_MULTIPLE`) are staged briefly in the app cache during transfer and deleted automatically afterward.
+---
 
+### Core Features
+- **File & Storage Management**
+  - Dual-mode browsing: works on both **Standard (non-root)** and **Rooted** devices
+  - Auto-showing / auto-hiding **External Storage** entry directly beneath **Internal Storage** when USB-C SSDs / OTG drives are connected (supports both direct mount and Android **SAF `DocumentsContract`** fallback)
+  - **Windows-style expandable folder trees (`›` / `⌄`)** under `Internal Storage` and `External Storage` (up to depth 4, supporting both direct and SAF directories)
+  - **Cross-storage Drag & Drop** onto sidebar folder nodes (copies across Internal ↔ External; moves within the same drive)
+  - **Multi-file selection** with darker Material You active highlight and top bulk action bar (**`Delete`** first in red, **`Rename`**, Copy, Cut/Move, etc.)
+  - **Safe Delete Rules:** Internal Storage deletes (files & folders) move to `.RustExplorerTrash` (with Restore & Empty Trash); External Storage & Trash deletes are immediate and permanent
+  - **Starred** favorites and **List / Grid** view toggle with matching **date & time** timestamps and unified `⋮` dark/tonal Material You dropdown menus on both views (no duplicate items in `More options…`)
+  - **Tap the `Rust Explorer` logo** to hide/unhide the **Locations** sidebar on any screen size (including portrait phones)
+  - **Built-in `?` Guide button** (next to the bottom-left **Settings** button) with a 2-column, 9-tab Locations-style index (`Overview`, `Navigation`, `Files & Trash`, `SSD & LAN`, `Media`, `Terminal`, `Settings`, `Permissions`, `About`) and visual UI reference cards
+- **Offline Device Connect & LAN Sharing**
+  - Zero-PIN **`AUTO`** pairing mode by default (constant-time `MessageDigest.isEqual()` verification when a custom PIN is configured)
+  - Cross-device browsing, streaming, and direct uploads to a connected peer's Internal Storage or External SSD (`/ext/` & `/ext/saf/`)
+  - Recursive folder uploads & **`Send Here (Paste N)` / `Send Here (Move N)`** inside the peer browser
+  - Received files outside `/ext/` automatically save to `/storage/emulated/0/Download/` and trigger `MediaScannerConnection.scanFile()`
+  - **5-second automatic Clipboard Sync** between connected devices
+- **Built-in Media & Developer Tools**
+  - **Internal Photo Viewer** works seamlessly for both **Internal Storage** and **External Storage (SAF)** without forcing an external app chooser
+  - **Material 3 Music Player** (`MusicPlaybackService` foreground playback)
+  - **Video Player** with Picture-in-Picture (PiP) and resume support
+  - **Top-right CMD / Terminal** with `adb` / `fastboot` `PATH`, `.sh` script runner, and `.exe` header inspector
+- **UI & Theming**
+  - Material You Dynamic Colors (Android 12+) plus dark/light themes
+  - Unified rounded Material You dialogs across every popup, in-app back gesture support, and `SEND` / `SEND_MULTIPLE` share-sheet targets
 
-- **Android (8–15, arm64-v8a):** `RootExplorer.apk`
-- **Windows (10/11, x64):** `RustExplorer.exe`
-- **Linux (x86_64):** `rust-explorer-linux-x86_64`
+---
 
-### Linux Quick Run
-```bash
-chmod +x rust-explorer-linux-x86_64 && ./rust-explorer-linux-x86_64
+### Security & Hardening
+- **24 canonical path traversal guards** (`getCanonicalPath()` / prefix verification)
+- **Windows reserved filename sanitization** (`CON`, `PRN`, `AUX`, `NUL`, `COM1–9`, `LPT1–9`) and trailing dot/space stripping in `LanShareServer`
+- **Android 13/14+ broadcast isolation** (`Context.RECEIVER_NOT_EXPORTED` on storage receivers)
+- **Constant-time PIN comparison** (`MessageDigest.isEqual`)
+- **Minimal exported surface:** Only `MainActivity` is `android:exported="true"`; `LanShareService`, `MusicPlaybackService`, and `SharedFileProvider` are `android:exported="false"`
+- **Scoped file sharing** via `SharedFileProvider` (`com.example.rootexplorer.files`, `grantUriPermissions="true"`)
 
+---
 
-Optional Firewall Rule (If UFW Is Enabled) 
-
-```bash
-sudo ufw allow 8080/tcp && sudo ufw allow 8081/udp
-
+### Permissions Explained
+| Permission | Why It's Needed |
+| --- | --- |
+| `MANAGE_EXTERNAL_STORAGE` | Full file browsing, copy/move/delete, and trash management across Internal Storage |
+| `READ_EXTERNAL_STORAGE` (≤ API 32) / `WRITE_EXTERNAL_STORAGE` (≤ API 29) | Legacy storage access on Android 8–12 |
+| `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` / `READ_MEDIA_AUDIO` | Built-in Photo Viewer, Video Player, and Music Player on Android 13+ |
+| `INTERNET` / `ACCESS_WIFI_STATE` / `CHANGE_WIFI_MULTICAST_STATE` | Local Wi-Fi LAN discovery, Device Connect, streaming, and clipboard sync |
+| `FOREGROUND_SERVICE`, `_DATA_SYNC`, `_MEDIA_PLAYBACK` | Keeps LAN transfers and music playback running reliably in the background |
+| `POST_NOTIFICATIONS` | Transfer progress and media playback controls (Android 13+) |
+| `WAKE_LOCK` / `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Prevents large SSD/LAN transfers from stalling when the screen sleeps |
+| `REQUEST_INSTALL_PACKAGES` | Lets you install `.apk` files directly from inside Rust Explorer |
+| `usb.host` (optional feature) | Detects connected USB-C SSDs and OTG drives automatically |
